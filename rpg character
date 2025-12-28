@@ -1,0 +1,42 @@
+full_dot = '○'
+empty_dot = '●'
+#This creates a function named create_character with paramaters name,strength,intelligence and charisma
+def create_character(name,strength,intelligence,charisma):
+    if not isinstance(name,str):        #This checks if the character name is string or not
+        return "The character name should be a string"
+    if name=="":                        #This prevents from blank character name
+        return "The character should have a name"
+    if len(name)>10:                    #This allows user to enter name less than 10 characters
+        return "The character name is too long"
+    if " " in name:                     #This checks for space in the name
+        return "The character name should not contain spaces"
+    if not isinstance(strength,int) or not isinstance(charisma,int) or not isinstance(intelligence,int):
+        return "All stats should be integers"       #This checks if all the entries are in integer numbers,
+    
+    if strength<1 or charisma <1 or intelligence<1:    #All the characteristics should be at least 1.
+        return "All stats should be no less than 1"
+    if strength>4 or charisma >4 or intelligence>4:  #All the characteristics should be no more than 4 
+        return "All stats should be no more than 4"
+    if (strength+charisma+intelligence)!=7:          #The sum of characters should be at least 7 
+        return"The character should start with 7 points"
+
+    STR=strength*empty_dot+(10-strength)*full_dot    #Prints the full dots and empty dots accordingly
+    INT=intelligence*empty_dot+(10-intelligence)*full_dot  #Prints the full dots and empty dots accordingly
+    CHA=charisma*empty_dot+(10-charisma)                    #Prints the full dots and empty dots accordingly
+
+
+    return f"{name}\nSTR {STR}\nINT {INT}\nCHA {CHA}" #prints the output in the required format
+
+print(create_character('ren', 4, 2, 1))  #Takes the input as character name,strength,intelligence and charisma respectively as parameters to the function
+
+
+#Output format
+ren
+STR ●●●●○○○○○○
+INT ●●○○○○○○○○
+CHA ●○○○○○○○○○
+
+    
+
+
+
